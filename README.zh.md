@@ -28,7 +28,7 @@
 
 示例：
 
-`large language model, multimodal, reasoning, long context, efficient inference`
+`Please help me generate the latest academic radar poster on artificial intelligence and machine learning. Keywords: artificial intelligence, machine learning, deep learning, neural networks, transformers.`
 
 ## 评分与筛选（100 分制）
 

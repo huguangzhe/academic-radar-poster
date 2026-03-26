@@ -1,219 +1,218 @@
-﻿---
+---
 name: academic-radar-poster
-description: 生成学术雷达周报并将其渲染为高级视觉海报。当用户提供研究关键词、想生成学术热点周报、学术海报、论文追踪报告、科研动态可视化、学术周报海报时，必须使用本技能。输入核心关键词即可，无需填写个人信息。生成内容包括：领域热点摘要、论文深度解析、趋势分析、选题建议，最终输出为精美的 HTML 学术海报文件。
+description: Generate an academic radar weekly report and render it as a premium visual poster. This skill must be used when the user provides research keywords or wants to generate an academic trend report, academic poster, paper tracking report, research trend visualization, or academic weekly poster. Only core keywords are required; no personal information is needed. The generated content includes: field hotspot summaries, in-depth paper analysis, trend analysis, and topic recommendations. The final output is a polished HTML academic poster file.
 ---
- 
-# 学术雷达海报生成技能
- 
-本技能将根据用户提供的**核心关键词**，自动完成：
-1. 🔍 搜索领域前沿论文与热点
-2. 📊 多维度评分与筛选
-3. 📝 生成深度学术周报内容
-4. 🎨 渲染为精美 HTML 学术海报
- 
+
+# Academic Radar Poster Generation Skill
+
+This skill will automatically complete the following based on the **core keywords** provided by the user:
+1. Search for frontier papers and trending topics in the field
+2. Perform multi-dimensional scoring and filtering
+3. Generate in-depth academic weekly report content
+4. Render it into a polished HTML academic poster
+
 ---
- 
-## 第一步：收集必要信息
- 
-**唯一必填项**：核心关键词（英文优先，逗号分隔，5-8个）
- 
-如果用户未提供关键词，询问："请提供您关注的研究关键词（英文优先，逗号分隔，5-8个，例如：large language model, multimodal, reasoning）"
- 
-其余配置使用默认值：
-- 报告周期：最近 7 天
-- 评分阈值：75 分
-- 每类内容上限：15 条
- 
+
+## Step 1: Collect Required Information
+
+**Only required field**: core keywords (English preferred, comma-separated, 5-8 items)
+
+If the user does not provide keywords, ask: "Please provide the research keywords you want to track (English preferred, comma-separated, 5-8 items, for example: large language model, multimodal, reasoning)"
+
+Use default values for all other settings:
+- Report period: last 7 days
+- Scoring threshold: 75 points
+- Maximum items per content category: 15
+
 ---
- 
-## 第二步：搜索与内容采集
- 
-使用 web_search 工具，围绕关键词进行多轮搜索：
- 
-**搜索策略**（至少执行 6-10 次搜索）：
+
+## Step 2: Search and Content Collection
+
+Use the `web_search` tool to conduct multiple rounds of searches around the keywords.
+
+**Search strategy** (perform at least 6-10 searches):
+```text
+1. "{keyword1} {keyword2} latest paper 2026 arxiv"
+2. "{keywords} Nature Science breakthrough 2026"
+3. "{keywords} survey review 2026"
+4. "site:arxiv.org {keywords} 2026"
+5. "{keywords} NeurIPS ICML CVPR 2026"
+6. "{keywords} new method state-of-the-art 2026"
 ```
-1. "{关键词1} {关键词2} latest paper 2026 arxiv"
-2. "{关键词} Nature Science breakthrough 2026"
-3. "{关键词} survey review 2026"
-4. "site:arxiv.org {关键词} 2026"
-5. "{关键词} NeurIPS ICML CVPR 2026"
-6. "{关键词} new method state-of-the-art 2026"
-```
- 
-**采集字段**（每篇论文）：
-- 完整标题
-- 作者与机构
-- 发表来源（期刊/会议/预印本）及影响因子
-- 发表时间
-- 摘要核心内容
-- 论文链接/DOI
- 
+
+**Fields to collect** (for each paper):
+- Full title
+- Authors and affiliations
+- Publication venue (journal/conference/preprint) and impact factor
+- Publication date
+- Core abstract content
+- Paper link/DOI
+
 ---
- 
-## 第三步：多维评分
- 
-对每篇论文按 100 分制打分：
- 
-| 维度 | 权重 | 评分规则 |
+
+## Step 3: Multi-Dimensional Scoring
+
+Score each paper on a 100-point scale:
+
+| Dimension | Weight | Scoring Rule |
 |------|------|---------|
-| 关键词匹配度 | 35% | 标题匹配×2、摘要匹配×1，比例换算 |
-| 学术影响力 | 25% | Nature/Science=25，顶会=22，高IF期刊=20，arXiv=18 |
-| 时效性 | 15% | ≤1天=15，1-3天=13，3-7天=12，7-14天=10，>30天=5 |
-| 新颖性 | 15% | 基础5分，突破性+3，新方法+3，跨学科+2，解决难题+2 |
-| 来源可靠性 | 10% | 顶刊=10，知名机构=9，arXiv=8，完整元数据+2 |
- 
-筛选标准：**仅保留 ≥75 分的内容，按分从高到低排列**
- 
+| Keyword relevance | 35% | Title match x2, abstract match x1, converted proportionally |
+| Academic impact | 25% | Nature/Science = 25, top conferences = 22, high-IF journals = 20, arXiv = 18 |
+| Timeliness | 15% | <=1 day = 15, 1-3 days = 13, 3-7 days = 12, 7-14 days = 10, >30 days = 5 |
+| Novelty | 15% | Base score 5, breakthrough +3, new method +3, interdisciplinary +2, solves a hard problem +2 |
+| Source reliability | 10% | Top journals = 10, well-known institutions = 9, arXiv = 8, complete metadata +2 |
+
+Filtering rule: **Keep only content scoring >=75, sorted from highest to lowest**
+
 ---
- 
-## 第四步：深度分析与内容生成
- 
-基于搜索到的论文，生成以下结构化内容：
- 
-### 4.1 领域热点摘要（3-5 个热点方向）
-每个方向包含：
-- 研究脉络（当前进展背景）
-- 本周关键突破（2-3 个具体突破点）
-- 方法论演进趋势
-- 代表性论文（含链接）
- 
-### 4.2 论文深度解析（≥5 篇，按评分排列）
-每篇论文必须包含所有以下字段：
- 
+
+## Step 4: In-Depth Analysis and Content Generation
+
+Based on the retrieved papers, generate the following structured content:
+
+### 4.1 Field Hotspot Summary (3-5 hotspot directions)
+Each direction should include:
+- Research trajectory (background of current progress)
+- Key breakthroughs this week (2-3 specific breakthrough points)
+- Methodology evolution trends
+- Representative papers (with links)
+
+### 4.2 In-Depth Paper Analysis (>=5 papers, sorted by score)
+Each paper must include all of the following fields:
+
+```text
+Paper Title (full)
+|- Bibliographic Information
+|  |- Publication venue + impact factor/ranking
+|  |- Author list (with affiliations)
+|  |- Publication date
+|  |- DOI/link
+|  `- Overall score + dimension-level sub-scores
+|- Research Background and Motivation (150-200 words)
+|- Core Research Questions (1-3 items)
+|- Methods and Technical Innovations
+|  |- Core methodology description
+|  |- Technical innovation points (listed item by item)
+|  `- Theoretical contributions
+|- Experimental Design and Results
+|  |- Datasets and experimental setup
+|  |- Main metrics comparison table
+|  `- Ablation studies/case analysis
+|- Academic Value and Application Prospects
+`- Limitations and Future Work
 ```
-论文标题（完整）
-├── 文献信息
-│   ├── 发表来源 + 影响因子/等级
-│   ├── 作者列表（含机构）
-│   ├── 发表时间
-│   ├── DOI/链接
-│   └── 综合评分 + 各维度分项得分
-├── 研究背景与动机（150-200字）
-├── 核心研究问题（1-3个）
-├── 方法与技术创新
-│   ├── 核心方法论描述
-│   ├── 技术创新点（逐条列出）
-│   └── 理论贡献
-├── 实验设计与结果
-│   ├── 数据集与实验配置
-│   ├── 主要指标对比表
-│   └── 消融实验/案例分析
-├── 学术价值与应用前景
-└── 局限性与未来工作
-```
- 
-### 4.3 趋势分析
-- 来源分布统计（期刊/会议占比）
-- 主题聚类热力图数据
-- 时间维度分布
-- 活跃机构分析
- 
-### 4.4 选题建议（3个方向）
-- 选题背景与价值
-- 具体选题题目
-- 研究切入点与技术路线
-- 预期创新点与可行性分析
- 
+
+### 4.3 Trend Analysis
+- Source distribution statistics (journal/conference share)
+- Topic clustering heatmap data
+- Temporal distribution
+- Active institution analysis
+
+### 4.4 Topic Recommendations (3 directions)
+- Background and value of the topic
+- Specific topic title
+- Research entry points and technical route
+- Expected innovations and feasibility analysis
+
 ---
- 
-## 第五步：渲染学术海报
- 
-> ⚠️ 本步骤必须先读取 `references/frontend-design.md` 获取前端设计规范，严格遵循其中的设计原则，确保海报具有高级感和独特性。
- 
-生成单个 HTML 文件（输出至 `academic-radar-poster.html`），要求：
- 
-### 设计方向
-- **风格**：学术严肃 × 现代精致，走「高端科技杂志」路线
-- **配色**：深色主题，以深蓝/深靛为基调，暖金色作为强调色，避免常见的赛博朋克青紫配色
-- **字体**：标题用 Playfair Display 或 Cormorant Garamond，正文用 Source Serif 或 Lora，数据用等宽字体
-- **布局**：多栏杂志式排版，非对称网格，丰富的视觉层次
- 
-### 必须实现的功能模块
- 
-**① 封面 Hero 区**
-- 期刊式大标题：「学术雷达 · 前沿追踪」
-- 关键词标签云（可视化展示）
-- 报告元信息（日期、期数、论文数量统计）
-- 核心数据仪表盘（监测论文数、平均评分、顶刊比例、热点方向数）
- 
-**② 热点方向区**
-- 每个热点方向一个独立卡片
-- 包含：方向名称、论文数量、热度进度条、突破点列表、代表论文
-- 支持点击展开/收起详细内容
- 
-**③ 论文深度解析区（核心区域）**
-- 每篇论文一个完整详细的展示卡片
-- 卡片内必须展示：评分仪表盘（雷达图或环形图）、所有文献信息、研究背景、方法创新、实验结果表格、学术价值
-- 评分雷达图用 Canvas 或 SVG 绘制（5个维度）
-- 论文标题可点击跳转
-- 卡片之间有明确的视觉分隔
- 
-**④ 趋势分析区**
-- 来源分布柱状图（用 SVG 绘制）
-- 主题聚类气泡图（用 SVG 绘制）
-- 时间线发表分布图
- 
-**⑤ 选题建议区**
-- 三个方向的卡片式展示
-- 包含可行性评分、创新点标签、参考论文列表
- 
-**⑥ 全文检索与导航**
-- 固定顶部导航栏（各区域锚点跳转）
-- 论文卡片支持关键词高亮搜索
- 
-### 技术规范
+
+## Step 5: Render the Academic Poster
+
+> Important: Before this step, you must first read `references/frontend-design.md` to obtain the frontend design guidelines. Follow its design principles strictly to ensure the poster feels premium and distinctive.
+
+Generate a single HTML file (output to `academic-radar-poster.html`) with the following requirements:
+
+### Design Direction
+- **Style**: academically rigorous x modern and refined, following a "high-end technology magazine" direction
+- **Color palette**: dark theme, based on deep blue/indigo tones with warm gold accents; avoid the common cyberpunk cyan-purple palette
+- **Typography**: use Playfair Display or Cormorant Garamond for headings, Source Serif or Lora for body text, and monospaced fonts for data
+- **Layout**: multi-column magazine-style composition, asymmetric grid, rich visual hierarchy
+
+### Required Functional Modules
+
+**1. Cover Hero Section**
+- Magazine-style main title: "Academic Radar - Frontier Tracking"
+- Keyword tag cloud (visualized display)
+- Report metadata (date, issue number, paper count statistics)
+- Core data dashboard (papers monitored, average score, top-publication ratio, number of hotspot directions)
+
+**2. Hotspot Directions Section**
+- One independent card for each hotspot direction
+- Includes: direction name, paper count, heat progress bar, breakthrough point list, representative papers
+- Supports click-to-expand/collapse for detailed content
+
+**3. In-Depth Paper Analysis Section (core area)**
+- One complete detailed display card per paper
+- Each card must display: score dashboard (radar chart or donut chart), full bibliographic information, research background, methodological innovations, experiment results table, academic value
+- Score radar charts must be drawn with Canvas or SVG (5 dimensions)
+- Paper titles must be clickable
+- Clear visual separation between cards
+
+**4. Trend Analysis Section**
+- Source distribution bar chart (drawn with SVG)
+- Topic clustering bubble chart (drawn with SVG)
+- Timeline-based publication distribution chart
+
+**5. Topic Recommendations Section**
+- Card-based presentation for three directions
+- Includes feasibility score, innovation tags, and reference paper list
+
+**6. Full-Text Search and Navigation**
+- Fixed top navigation bar (anchor links to each section)
+- Paper cards support keyword-highlighted search
+
+### Technical Specifications
 ```html
-- 使用原生 HTML/CSS/JS，不依赖外部框架
-- 字体从 Google Fonts 加载（Playfair Display, Source Serif 4）
-- 所有图表用纯 SVG/Canvas 绘制，不用外部图表库
-- 使用 CSS Grid + Flexbox 实现响应式多栏布局
-- CSS 变量统一管理色彩和间距
-- 平滑滚动 + 入场动画（intersection observer）
-- 论文卡片折叠/展开交互
-- 打印样式优化（@media print）
+- Use native HTML/CSS/JS with no external frameworks
+- Load fonts from Google Fonts (Playfair Display, Source Serif 4)
+- Draw all charts with pure SVG/Canvas, without external charting libraries
+- Use CSS Grid + Flexbox for responsive multi-column layout
+- Manage colors and spacing through CSS variables
+- Smooth scrolling + entrance animations (Intersection Observer)
+- Paper card collapse/expand interactions
+- Print style optimization (@media print)
 ```
- 
-### 数据填充要求
-- **所有内容必须来自真实搜索结果**，不得编造论文
-- 论文链接必须是真实可访问的 URL
-- 评分数值必须按第三步的规则计算
-- 实验结果数字必须来自摘要或原文
- 
+
+### Data Population Requirements
+- **All content must come from real search results**; do not fabricate papers
+- Paper links must be real and accessible URLs
+- Scoring values must be calculated according to the rules in Step 3
+- Experimental result figures must come from the abstract or original paper
+
 ---
- 
-## 输出清单
- 
-1. **HTML 海报文件**：`academic-radar-poster.html`
-   - 完整自包含，可直接在浏览器打开
-   - 包含所有搜索到的论文深度解析
-   - 所有图表和交互功能正常运行
- 
- 
+
+## Output Deliverables
+
+1. **HTML poster file**: `academic-radar-poster.html`
+   - Fully self-contained and can be opened directly in a browser
+   - Includes in-depth analysis of all retrieved papers
+   - All charts and interactive features work correctly
+
 ---
- 
-## 质量检查清单
- 
-生成完成后，自检以下项目：
- 
-- [ ] 每篇论文的所有字段均已填写（无「待填充」占位符）
-- [ ] 评分雷达图正确渲染（5个维度，数值合理）
-- [ ] 论文链接均为真实 URL（非虚构）
-- [ ] 实验结果数据来自真实摘要
-- [ ] 导航栏锚点跳转正常
-- [ ] 搜索高亮功能可用
-- [ ] 配色符合设计方向（非赛博朋克青紫）
-- [ ] 整体视觉质感达到「高端科技杂志」标准
-- [ ] 文件可在浏览器中独立打开，无外部依赖报错
- 
+
+## Quality Checklist
+
+After generation, verify the following items:
+
+- [ ] All fields for every paper have been filled in (no "to be filled" placeholders)
+- [ ] Score radar charts render correctly (5 dimensions, reasonable values)
+- [ ] All paper links are real URLs (not fabricated)
+- [ ] Experimental result data comes from real abstracts
+- [ ] Navigation bar anchor links work correctly
+- [ ] Search highlight functionality is usable
+- [ ] Color palette matches the design direction (not cyberpunk cyan-purple)
+- [ ] Overall visual quality meets the "high-end technology magazine" standard
+- [ ] The file can be opened independently in a browser with no external dependency errors
+
 ---
- 
-## 附录：常见研究领域关键词参考
- 
-| 领域 | 参考关键词 |
+
+## Appendix: Reference Keywords for Common Research Fields
+
+| Field | Reference Keywords |
 |------|-----------|
-| 大语言模型 | LLM, transformer, instruction tuning, RLHF, reasoning, chain-of-thought |
-| 计算机视觉 | diffusion model, ViT, object detection, 3D reconstruction, CLIP |
-| 生物医学 | CRISPR, protein structure, drug discovery, genomics, single-cell |
-| 材料科学 | battery, perovskite, catalyst, energy storage, 2D materials |
-| 高能物理 | dark matter, black hole, quantum gravity, particle physics |
-| 气候科学 | climate model, carbon capture, renewable energy, extreme weather |
+| Large language models | LLM, transformer, instruction tuning, RLHF, reasoning, chain-of-thought |
+| Computer vision | diffusion model, ViT, object detection, 3D reconstruction, CLIP |
+| Biomedicine | CRISPR, protein structure, drug discovery, genomics, single-cell |
+| Materials science | battery, perovskite, catalyst, energy storage, 2D materials |
+| High-energy physics | dark matter, black hole, quantum gravity, particle physics |
+| Climate science | climate model, carbon capture, renewable energy, extreme weather |
