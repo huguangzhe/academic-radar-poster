@@ -1,3 +1,5 @@
+[English](README.md) | 简体中文
+
 # 学术雷达海报（Academic Radar Poster）
 
 把学术“热点周报/雷达周报”渲染成一份 **高质量、单文件 HTML 学术海报**。

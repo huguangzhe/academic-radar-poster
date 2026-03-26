@@ -1,3 +1,5 @@
+English | [简体中文](README.zh.md)
+
 # Academic Radar Poster
 
 Generate a premium academic “radar weekly report” as a **single, self-contained HTML poster**.
@@ -28,7 +30,7 @@ This project uses the `academic-radar-poster` skill to: search relevant papers, 
 
 Example:
 
-`large language model, multimodal, reasoning, long context, efficient inference`
+`Please help me generate the latest academic radar poster on artificial intelligence and machine learning. Keywords: artificial intelligence, machine learning, deep learning, neural networks, transformers.`
 
 ## Scoring & filtering (100-point rule)
 
