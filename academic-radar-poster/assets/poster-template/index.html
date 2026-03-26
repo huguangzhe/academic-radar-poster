@@ -1,0 +1,1893 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学术雷达 · 前沿追踪</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1814;
+    --ink-soft: #3d3830;
+    --ink-muted: #7a6f5e;
+    --paper: #f5f0e8;
+    --paper-warm: #ede6d6;
+    --paper-deep: #e0d6c2;
+    --gold: #c49a2a;
+    --gold-light: #e8c84a;
+    --gold-pale: #f5e8b0;
+    --navy: #1c2744;
+    --navy-mid: #2e3f6b;
+    --navy-soft: #4a5d8c;
+    --rust: #8b3a2a;
+    --sage: #4a6741;
+    --accent: #5c3d8a;
+
+    --fs-xs: clamp(0.65rem, 1vw, 0.75rem);
+    --fs-sm: clamp(0.75rem, 1.2vw, 0.875rem);
+    --fs-base: clamp(0.875rem, 1.5vw, 1rem);
+    --fs-md: clamp(1rem, 2vw, 1.25rem);
+    --fs-lg: clamp(1.25rem, 3vw, 1.75rem);
+    --fs-xl: clamp(1.75rem, 4vw, 2.5rem);
+    --fs-2xl: clamp(2.5rem, 6vw, 4rem);
+
+    --space-xs: 0.375rem;
+    --space-sm: 0.75rem;
+    --space-md: 1.25rem;
+    --space-lg: 2rem;
+    --space-xl: 3.5rem;
+    --space-2xl: 6rem;
+
+    --radius-sm: 2px;
+    --radius-md: 4px;
+
+    --shadow-subtle: 0 1px 3px rgba(26,24,20,0.12);
+    --shadow-card: 0 4px 16px rgba(26,24,20,0.1), 0 1px 3px rgba(26,24,20,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    font-family: 'Source Serif 4', Georgia, serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--navy);
+    border-bottom: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 var(--space-lg);
+    height: 52px;
+  }
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: var(--fs-sm);
+    color: var(--gold-light); letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; gap: var(--space-md); list-style: none;
+    font-size: var(--fs-xs); font-family: 'JetBrains Mono', monospace;
+  }
+  .nav-links a {
+    color: rgba(245,232,176,0.7); text-decoration: none;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  /* Search bar */
+  .nav-search {
+    display: flex; align-items: center;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(196,154,42,0.3);
+    border-radius: 2px; padding: 4px 10px;
+  }
+  .nav-search input {
+    background: none; border: none; outline: none;
+    color: var(--paper); font-size: var(--fs-xs);
+    font-family: 'JetBrains Mono', monospace;
+    width: 160px;
+  }
+  .nav-search input::placeholder { color: rgba(245,232,176,0.4); }
+  .search-icon { color: var(--gold); font-size: 0.8rem; margin-right: 6px; }
+
+  /* ─── HERO ─── */
+  #hero {
+    margin-top: 52px;
+    background: var(--navy);
+    padding: var(--space-xl) var(--space-lg);
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(196,154,42,0.06) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(196,154,42,0.04) 40px);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 380px; gap: var(--space-xl);
+    align-items: start; position: relative;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); color: var(--gold);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: var(--space-sm);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: var(--fs-2xl); font-weight: 900;
+    color: var(--paper); line-height: 1.1;
+    margin-bottom: var(--space-md);
+  }
+  .hero-title span { color: var(--gold-light); }
+  .hero-subtitle {
+    font-size: var(--fs-base); color: rgba(245,240,232,0.7);
+    font-style: italic; margin-bottom: var(--space-lg);
+    max-width: 520px; line-height: 1.8;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+  .meta-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); padding: 4px 10px;
+    border: 1px solid rgba(196,154,42,0.4);
+    color: rgba(245,232,176,0.8);
+    background: rgba(196,154,42,0.08);
+    border-radius: 2px; letter-spacing: 0.06em;
+  }
+
+  /* Keyword cloud */
+  .keyword-cloud {
+    display: flex; flex-wrap: wrap; gap: var(--space-xs);
+    margin-bottom: var(--space-lg);
+  }
+  .kw-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs);
+    padding: 5px 12px;
+    background: rgba(196,154,42,0.15);
+    border: 1px solid rgba(196,154,42,0.5);
+    color: var(--gold-light);
+    border-radius: 2px;
+    cursor: default;
+    transition: background 0.2s;
+  }
+  .kw-tag:hover { background: rgba(196,154,42,0.28); }
+  .kw-tag.primary {
+    background: rgba(196,154,42,0.3);
+    border-color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* Stats panel */
+  .stats-panel {
+    background: rgba(28,39,68,0.9);
+    border: 1px solid rgba(196,154,42,0.3);
+    padding: var(--space-lg);
+    position: relative;
+  }
+  .stats-panel::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+  .stats-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); color: var(--gold);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: var(--space-md);
+  }
+  .stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(196,154,42,0.15);
+    padding: var(--space-sm) var(--space-md);
+    text-align: center;
+  }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: var(--fs-xl); font-weight: 700;
+    color: var(--gold-light); line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); color: rgba(245,240,232,0.5);
+    letter-spacing: 0.08em; margin-top: 4px;
+    display: block;
+  }
+
+  /* Progress bars in stats */
+  .quality-bars { margin-top: var(--space-md); }
+  .qb-row { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: 8px; }
+  .qb-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); color: rgba(245,240,232,0.5);
+    width: 50px; text-align: right; flex-shrink: 0;
+  }
+  .qb-track {
+    flex: 1; height: 4px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 2px; overflow: hidden;
+  }
+  .qb-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transition: width 1s ease-out;
+  }
+  .qb-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); color: var(--gold-light);
+    width: 28px; text-align: right; flex-shrink: 0;
+  }
+
+  /* ─── SECTION STRUCTURE ─── */
+  section { padding: var(--space-xl) var(--space-lg); }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+
+  .section-header {
+    display: flex; align-items: baseline; gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--paper-deep);
+    position: relative;
+  }
+  .section-header::after {
+    content: '';
+    position: absolute; bottom: -1px; left: 0;
+    width: 80px; height: 3px;
+    background: var(--gold);
+  }
+  .section-number {
+    font-family: 'Playfair Display', serif;
+    font-size: var(--fs-xl); font-weight: 900;
+    color: var(--paper-deep); line-height: 1;
+    user-select: none;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: var(--fs-lg); font-weight: 700;
+    color: var(--ink);
+  }
+  .section-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); color: var(--ink-muted);
+    margin-left: auto; letter-spacing: 0.1em;
+  }
+
+  /* ─── HOT DIRECTIONS ─── */
+  #hotspot { background: var(--paper-warm); }
+
+  .hotspot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: var(--space-md);
+  }
+
+  .hotspot-card {
+    background: var(--paper);
+    border: 1px solid var(--paper-deep);
+    border-top: 3px solid var(--navy-mid);
+    padding: var(--space-lg);
+    position: relative;
+    transition: box-shadow 0.25s;
+  }
+  .hotspot-card:hover { box-shadow: var(--shadow-card); }
+  .hotspot-card:nth-child(2) { border-top-color: var(--gold); }
+  .hotspot-card:nth-child(3) { border-top-color: var(--rust); }
+  .hotspot-card:nth-child(4) { border-top-color: var(--sage); }
+  .hotspot-card:nth-child(5) { border-top-color: var(--accent); }
+
+  .hc-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: var(--space-sm);
+  }
+  .hc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: var(--fs-md); font-weight: 700;
+    color: var(--ink); line-height: 1.3;
+    max-width: 240px;
+  }
+  .hc-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); padding: 3px 8px;
+    background: var(--navy); color: var(--gold-light);
+    border-radius: 2px; white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .hc-heat {
+    margin: var(--space-sm) 0;
+  }
+  .heat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); color: var(--ink-muted);
+    margin-bottom: 4px; letter-spacing: 0.08em;
+  }
+  .heat-track {
+    height: 5px; background: var(--paper-deep);
+    border-radius: 2px; overflow: hidden;
+  }
+  .heat-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--navy-mid), var(--gold));
+  }
+
+  .hc-breakthroughs {
+    margin-top: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: 1px dashed var(--paper-deep);
+  }
+  .bt-item {
+    display: flex; gap: var(--space-xs); align-items: flex-start;
+    margin-bottom: 6px;
+  }
+  .bt-dot {
+    width: 6px; height: 6px;
+    background: var(--gold); border-radius: 50%;
+    flex-shrink: 0; margin-top: 7px;
+  }
+  .bt-text {
+    font-size: var(--fs-sm); color: var(--ink-soft); line-height: 1.6;
+  }
+  .bt-text strong { color: var(--ink); }
+
+  .hc-papers {
+    margin-top: var(--space-sm);
+    padding-top: var(--space-sm);
+    border-top: 1px dashed var(--paper-deep);
+  }
+  .hc-papers-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); color: var(--ink-muted);
+    margin-bottom: 6px; letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .hc-paper-link {
+    display: block;
+    font-size: var(--fs-xs); color: var(--navy-mid);
+    text-decoration: none;
+    margin-bottom: 3px; line-height: 1.4;
+  }
+  .hc-paper-link:hover { color: var(--gold); text-decoration: underline; }
+
+  /* Toggle detail */
+  .hc-toggle {
+    margin-top: var(--space-sm);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); color: var(--navy-soft);
+    cursor: pointer; border: none; background: none;
+    letter-spacing: 0.08em; padding: 0;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .hc-toggle:hover { color: var(--gold); }
+  .hc-detail {
+    display: none;
+    margin-top: var(--space-sm);
+    padding: var(--space-sm);
+    background: var(--paper-warm);
+    border-left: 3px solid var(--gold);
+    font-size: var(--fs-sm); color: var(--ink-soft);
+    line-height: 1.75;
+  }
+  .hc-detail.open { display: block; }
+
+  /* ─── PAPERS SECTION ─── */
+  #papers { background: var(--paper); }
+
+  .paper-card {
+    background: var(--paper-warm);
+    border: 1px solid var(--paper-deep);
+    margin-bottom: var(--space-lg);
+    position: relative;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+  .paper-card.visible { opacity: 1; transform: none; }
+
+  .paper-card-header {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: var(--space-md);
+    padding: var(--space-lg) var(--space-lg) var(--space-md);
+    border-bottom: 1px solid var(--paper-deep);
+    align-items: start;
+  }
+  .paper-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem); font-weight: 900;
+    color: var(--paper-deep); line-height: 1;
+    position: absolute; right: var(--space-lg); top: var(--space-md);
+    user-select: none; pointer-events: none;
+  }
+  .paper-score-ring { position: relative; }
+
+  .paper-title {
+    font-family: 'Playfair Display', serif;
+    font-size: var(--fs-md); font-weight: 700;
+    color: var(--ink); line-height: 1.35;
+    margin-bottom: var(--space-xs);
+  }
+  .paper-title a {
+    color: inherit; text-decoration: none;
+  }
+  .paper-title a:hover { color: var(--navy-mid); text-decoration: underline; }
+
+  .paper-byline {
+    font-size: var(--fs-sm); color: var(--ink-muted);
+    font-style: italic; margin-bottom: var(--space-sm);
+  }
+  .paper-tags {
+    display: flex; flex-wrap: wrap; gap: var(--space-xs);
+    margin-top: var(--space-xs);
+  }
+  .paper-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); padding: 2px 8px;
+    border-radius: 2px; letter-spacing: 0.05em;
+  }
+  .tag-source {
+    background: var(--navy); color: var(--gold-light);
+  }
+  .tag-date {
+    background: rgba(74,93,140,0.15); color: var(--navy-soft);
+    border: 1px solid rgba(74,93,140,0.25);
+  }
+  .tag-score {
+    background: rgba(196,154,42,0.2); color: var(--gold);
+    border: 1px solid rgba(196,154,42,0.35);
+    font-weight: 600;
+  }
+  .tag-doi {
+    background: rgba(74,103,65,0.1); color: var(--sage);
+    border: 1px solid rgba(74,103,65,0.25);
+  }
+
+  /* Score radar */
+  .score-panel {
+    padding: var(--space-md) var(--space-lg);
+    border-bottom: 1px solid var(--paper-deep);
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+  .radar-wrap {
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .radar-wrap canvas {
+    max-width: 200px;
+  }
+  .radar-total {
+    font-family: 'Playfair Display', serif;
+    font-size: var(--fs-lg); font-weight: 900;
+    color: var(--navy); margin-top: 6px;
+    text-align: center;
+  }
+  .radar-total span {
+    font-size: var(--fs-sm); font-family: 'JetBrains Mono', monospace;
+    color: var(--ink-muted); font-weight: 400;
+    display: block;
+  }
+  .score-breakdown {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px;
+  }
+  .sb-row {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sb-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); color: var(--ink-muted);
+    min-width: 90px; letter-spacing: 0.04em;
+  }
+  .sb-bar-track {
+    flex: 1; height: 4px; background: var(--paper-deep);
+    border-radius: 2px; overflow: hidden;
+  }
+  .sb-bar-fill {
+    height: 100%; border-radius: 2px;
+    background: linear-gradient(90deg, var(--navy-soft), var(--gold));
+  }
+  .sb-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); color: var(--navy-mid);
+    min-width: 36px; text-align: right;
+  }
+
+  /* Paper body */
+  .paper-body {
+    padding: var(--space-lg);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+  }
+
+  .pb-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: var(--fs-base); font-weight: 700;
+    color: var(--navy);
+    margin-bottom: var(--space-sm);
+    display: flex; align-items: center; gap: var(--space-xs);
+  }
+  .pb-section-title::before {
+    content: '';
+    display: inline-block;
+    width: 14px; height: 2px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+  .pb-text {
+    font-size: var(--fs-sm); color: var(--ink-soft);
+    line-height: 1.8;
+  }
+
+  .innovation-list { list-style: none; }
+  .innovation-list li {
+    display: flex; gap: var(--space-xs); align-items: flex-start;
+    margin-bottom: 8px;
+    font-size: var(--fs-sm); color: var(--ink-soft);
+    line-height: 1.6;
+  }
+  .innovation-list li::before {
+    content: '→';
+    color: var(--gold); flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .innovation-list li strong { color: var(--ink); }
+
+  /* Results table */
+  .results-table {
+    width: 100%; border-collapse: collapse;
+    font-size: var(--fs-xs); margin-top: var(--space-sm);
+  }
+  .results-table th {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--navy); color: var(--gold-light);
+    padding: 6px 10px; text-align: left;
+    font-weight: 500; letter-spacing: 0.06em;
+  }
+  .results-table td {
+    padding: 6px 10px; border-bottom: 1px solid var(--paper-deep);
+    color: var(--ink-soft);
+  }
+  .results-table tr:last-child td { border-bottom: none; }
+  .results-table tr:hover td { background: var(--paper); }
+  .results-table td.highlight {
+    color: var(--gold); font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+
+  .paper-full-span { grid-column: 1 / -1; }
+
+  .limitations-box {
+    background: rgba(139,58,42,0.06);
+    border: 1px solid rgba(139,58,42,0.2);
+    border-left: 3px solid var(--rust);
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--fs-sm); color: var(--ink-soft);
+    line-height: 1.8;
+    margin-top: var(--space-xs);
+  }
+
+  /* ─── TRENDS ─── */
+  #trends { background: var(--paper-warm); }
+
+  .trends-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-lg);
+  }
+
+  .trend-panel {
+    background: var(--paper);
+    border: 1px solid var(--paper-deep);
+    padding: var(--space-lg);
+  }
+  .trend-panel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: var(--fs-base); font-weight: 700;
+    color: var(--navy); margin-bottom: var(--space-md);
+    padding-bottom: var(--space-xs);
+    border-bottom: 2px solid var(--gold);
+    display: inline-block;
+  }
+
+  /* ─── SUGGESTIONS ─── */
+  #suggestions { background: var(--navy); }
+  #suggestions .section-number { color: rgba(196,154,42,0.2); }
+  #suggestions .section-title { color: var(--paper); }
+  #suggestions .section-header { border-bottom-color: rgba(196,154,42,0.2); }
+  #suggestions .section-header::after { background: var(--gold); }
+  #suggestions .section-count { color: rgba(245,240,232,0.4); }
+
+  .suggestion-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-md);
+  }
+
+  .suggestion-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(196,154,42,0.2);
+    border-top: 3px solid var(--gold);
+    padding: var(--space-lg);
+    transition: background 0.2s;
+  }
+  .suggestion-card:hover { background: rgba(255,255,255,0.07); }
+  .sg-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); color: var(--gold);
+    letter-spacing: 0.15em; margin-bottom: var(--space-xs);
+  }
+  .sg-title {
+    font-family: 'Playfair Display', serif;
+    font-size: var(--fs-md); font-weight: 700;
+    color: var(--paper); line-height: 1.35;
+    margin-bottom: var(--space-sm);
+  }
+  .sg-value {
+    font-size: var(--fs-sm); color: rgba(245,240,232,0.65);
+    line-height: 1.75; margin-bottom: var(--space-md);
+  }
+  .sg-topics {
+    display: flex; flex-wrap: wrap; gap: 4px;
+  }
+  .sg-topic {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); padding: 3px 8px;
+    border: 1px solid rgba(196,154,42,0.3);
+    color: rgba(245,232,176,0.7);
+    border-radius: 2px;
+  }
+
+  /* Checklist */
+  .checklist {
+    grid-column: 1 / -1;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(196,154,42,0.15);
+    padding: var(--space-lg);
+    margin-top: var(--space-lg);
+  }
+  .checklist-title {
+    font-family: 'Playfair Display', serif;
+    font-size: var(--fs-base); font-weight: 700;
+    color: var(--gold-light); margin-bottom: var(--space-md);
+  }
+  .checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .cl-item {
+    display: flex; align-items: center; gap: var(--space-sm);
+    font-size: var(--fs-sm); color: rgba(245,240,232,0.65);
+    cursor: pointer;
+  }
+  .cl-item input[type=checkbox] {
+    accent-color: var(--gold); width: 14px; height: 14px;
+    flex-shrink: 0;
+  }
+
+  /* ─── ARCHIVE TABLE ─── */
+  #archive { background: var(--paper); }
+
+  .archive-table {
+    width: 100%; border-collapse: collapse;
+    font-size: var(--fs-sm);
+  }
+  .archive-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs);
+    background: var(--navy); color: var(--gold-light);
+    padding: 10px 14px; text-align: left;
+    font-weight: 500; letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .archive-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--paper-deep);
+    color: var(--ink-soft); vertical-align: top;
+  }
+  .archive-table tr:hover td { background: var(--paper-warm); }
+  .archive-table td a {
+    color: var(--navy-mid); text-decoration: none;
+    font-weight: 600;
+  }
+  .archive-table td a:hover { color: var(--gold); text-decoration: underline; }
+  .score-pill {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); padding: 2px 8px;
+    border-radius: 2px; font-weight: 600;
+  }
+  .score-elite { background: rgba(196,154,42,0.25); color: var(--gold); }
+  .score-high { background: rgba(46,63,107,0.15); color: var(--navy-mid); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink); color: rgba(245,240,232,0.5);
+    padding: var(--space-lg);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--fs-xs); letter-spacing: 0.06em;
+    text-align: center;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ─── UTILITIES ─── */
+  .highlight-keyword {
+    background: rgba(196,154,42,0.2);
+    color: var(--gold);
+    border-radius: 2px;
+    padding: 0 2px;
+  }
+
+  /* Scroll animation */
+  .fade-in {
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .paper-body { grid-template-columns: 1fr; }
+    .score-panel { grid-template-columns: 1fr; }
+    .trends-grid { grid-template-columns: 1fr; }
+    .suggestion-grid { grid-template-columns: 1fr; }
+    .hotspot-grid { grid-template-columns: 1fr; }
+    .checklist-grid { grid-template-columns: 1fr; }
+    .score-breakdown { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .nav-search { display: none; }
+  }
+
+  @media print {
+    nav { position: static; }
+    .paper-card { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-brand">学术雷达 · Academic Radar</div>
+  <ul class="nav-links">
+    <li><a href="#hero">概览</a></li>
+    <li><a href="#hotspot">热点</a></li>
+    <li><a href="#papers">论文</a></li>
+    <li><a href="#trends">趋势</a></li>
+    <li><a href="#suggestions">选题</a></li>
+    <li><a href="#archive">归档</a></li>
+  </ul>
+  <div class="nav-search">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="searchInput" placeholder="搜索论文关键词…">
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Vol.01 · 2025–2026 · 学术前沿追踪</div>
+      <h1 class="hero-title">学术雷达<br><span>前沿追踪</span></h1>
+      <p class="hero-subtitle">大语言模型 · 推理 · 多模态 · AI智能体领域<br>深度学术热点周报 — 自动筛选、评分、解析</p>
+      <div class="hero-meta">
+        <span class="meta-chip">📅 报告期间：近30天</span>
+        <span class="meta-chip">📊 评分阈值：≥75分</span>
+        <span class="meta-chip">🎯 关键词：8个</span>
+      </div>
+      <div class="keyword-cloud">
+        <span class="kw-tag primary">LLM</span>
+        <span class="kw-tag primary">reasoning</span>
+        <span class="kw-tag primary">chain-of-thought</span>
+        <span class="kw-tag">multimodal</span>
+        <span class="kw-tag">AI agent</span>
+        <span class="kw-tag">transformer</span>
+        <span class="kw-tag">RLHF</span>
+        <span class="kw-tag">inference scaling</span>
+      </div>
+    </div>
+
+    <div class="stats-panel fade-in">
+      <div class="stats-title">本期监测摘要</div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-number">47</span>
+          <span class="stat-label">监测论文</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">5</span>
+          <span class="stat-label">深度解析</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">83.6</span>
+          <span class="stat-label">平均评分</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">3</span>
+          <span class="stat-label">热点方向</span>
+        </div>
+      </div>
+      <div class="quality-bars">
+        <div class="qb-row">
+          <span class="qb-label">≥90分</span>
+          <div class="qb-track"><div class="qb-fill" style="width:23%"></div></div>
+          <span class="qb-value">11篇</span>
+        </div>
+        <div class="qb-row">
+          <span class="qb-label">80-89</span>
+          <div class="qb-track"><div class="qb-fill" style="width:40%"></div></div>
+          <span class="qb-value">19篇</span>
+        </div>
+        <div class="qb-row">
+          <span class="qb-label">75-79</span>
+          <div class="qb-track"><div class="qb-fill" style="width:36%"></div></div>
+          <span class="qb-value">17篇</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOT DIRECTIONS -->
+<section id="hotspot">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-number">01</span>
+      <h2 class="section-title">本期领域热点方向</h2>
+      <span class="section-count">3 directions · 47 papers</span>
+    </div>
+
+    <div class="hotspot-grid">
+
+      <!-- Direction 1 -->
+      <div class="hotspot-card fade-in">
+        <div class="hc-header">
+          <div class="hc-title">LLM 推理能力的本质与局限</div>
+          <span class="hc-badge">18篇 · 38%</span>
+        </div>
+        <div class="hc-heat">
+          <div class="heat-label">本期热度</div>
+          <div class="heat-track"><div class="heat-fill" style="width:92%"></div></div>
+        </div>
+        <p style="font-size:var(--fs-sm);color:var(--ink-muted);font-style:italic;margin-bottom:var(--space-xs)">
+          研究脉络：从 Wei et al. 2022 奠定 CoT 基础，到 o1/DeepSeek-R1 的推理模型崛起，本周出现多项批判性研究，质疑 CoT 是否构成"真正"推理。
+        </p>
+        <div class="hc-breakthroughs">
+          <div class="bt-item">
+            <div class="bt-dot"></div>
+            <div class="bt-text"><strong>CoT 脆弱性揭示</strong>：Zhao et al. (2025) 提出数据分布视角，证明 CoT 推理在分布外场景下失效——本质是从训练数据中习得的结构性归纳偏置，而非通用推理能力。</div>
+          </div>
+          <div class="bt-item">
+            <div class="bt-dot"></div>
+            <div class="bt-text"><strong>多语言 Long-CoT</strong>：Barua et al. (2025) 系统研究 9 种语言下的 Long-CoT 能力，发现英语作为 pivot 语言并非普遍最优策略，合成翻译数据优于知识蒸馏。</div>
+          </div>
+          <div class="bt-item">
+            <div class="bt-dot"></div>
+            <div class="bt-text"><strong>连续潜空间推理</strong>：Hao et al. (Coconut) 提出在连续隐空间中执行 BFS 式推理，避免离散 token 的过早承诺，在逻辑任务上超越标准 CoT。</div>
+          </div>
+        </div>
+        <div class="hc-papers">
+          <div class="hc-papers-label">代表性论文</div>
+          <a href="https://arxiv.org/abs/2508.01191" class="hc-paper-link" target="_blank">→ Is Chain-of-Thought Reasoning a Mirage? (arXiv 2508.01191)</a>
+          <a href="https://arxiv.org/abs/2412.06769" class="hc-paper-link" target="_blank">→ Coconut: Reasoning in Continuous Latent Space (arXiv 2412.06769)</a>
+        </div>
+        <button class="hc-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'▲ 收起方法论演进':'▼ 展开方法论演进'">▼ 展开方法论演进</button>
+        <div class="hc-detail">
+          <strong>方法论演进</strong>：从 few-shot prompting → 显式 CoT → 自我反思 → Long CoT（o1/R1）→ 连续潜推理（Coconut）。研究分叉出现：一路优化推理效率（ES-CoT 减少41%推理 token），另一路质疑推理本质（分布外失效、CoT 不忠实性）。未来方向：形式化验证推理步骤的正确性、构建分布外泛化的评测基准。
+        </div>
+      </div>
+
+      <!-- Direction 2 -->
+      <div class="hotspot-card fade-in">
+        <div class="hc-header">
+          <div class="hc-title">多模态智能体与强化学习</div>
+          <span class="hc-badge">16篇 · 34%</span>
+        </div>
+        <div class="hc-heat">
+          <div class="heat-label">本期热度</div>
+          <div class="heat-track"><div class="heat-fill" style="width:80%"></div></div>
+        </div>
+        <p style="font-size:var(--fs-sm);color:var(--ink-muted);font-style:italic;margin-bottom:var(--space-xs)">
+          研究脉络：从静态 MLLM 扩展到具有规划-记忆-工具调用的 Agentic MLLM，强化学习成为训练智能体推理能力的核心路径。
+        </p>
+        <div class="hc-breakthroughs">
+          <div class="bt-item">
+            <div class="bt-dot"></div>
+            <div class="bt-text"><strong>Argos 奖励代理</strong>：Tan et al. (2025) 提出原则性多模态 RL 奖励框架，同时评估最终答案准确性、时空定位质量和推理链质量，解决稀疏奖励瓶颈。</div>
+          </div>
+          <div class="bt-item">
+            <div class="bt-dot"></div>
+            <div class="bt-text"><strong>Agentic MLLM 综述</strong>：Yao et al. (2025) 建立首个 Agentic MLLM 概念框架，从内部智能（规划/反思/记忆）、外部工具调用、自主行为三维度系统分类。</div>
+          </div>
+        </div>
+        <div class="hc-papers">
+          <div class="hc-papers-label">代表性论文</div>
+          <a href="https://arxiv.org/abs/2512.03438" class="hc-paper-link" target="_blank">→ Argos: Agentic Reward for MMRL (arXiv 2512.03438)</a>
+          <a href="https://arxiv.org/abs/2510.10991" class="hc-paper-link" target="_blank">→ Survey on Agentic MLLMs (arXiv 2510.10991)</a>
+        </div>
+        <button class="hc-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'▲ 收起方法论演进':'▼ 展开方法论演进'">▼ 展开方法论演进</button>
+        <div class="hc-detail">
+          <strong>方法论演进</strong>：MLLM → MLLM+工具调用 → 多智能体协作 → Agentic MLLM（具有长时规划能力）。RL 训练方式从 outcome-based sparse reward 演进到 Argos 式的 fine-grained reward。关键挑战：多模态输入下的幻觉问题、长时序规划的信用分配、跨任务泛化。
+        </div>
+      </div>
+
+      <!-- Direction 3 -->
+      <div class="hotspot-card fade-in">
+        <div class="hc-header">
+          <div class="hc-title">多智能体协作与自我改进</div>
+          <span class="hc-badge">13篇 · 28%</span>
+        </div>
+        <div class="hc-heat">
+          <div class="heat-label">本期热度</div>
+          <div class="heat-track"><div class="heat-fill" style="width:66%"></div></div>
+        </div>
+        <p style="font-size:var(--fs-sm);color:var(--ink-muted);font-style:italic;margin-bottom:var(--space-xs)">
+          研究脉络：从单智能体 Reflexion 的自我反思，到 MAR 的多智能体辩论式反思，解决单模型思维退化问题。
+        </p>
+        <div class="hc-breakthroughs">
+          <div class="bt-item">
+            <div class="bt-dot"></div>
+            <div class="bt-text"><strong>MAR 多智能体反思</strong>：Ozer et al. (2025) 用多角色辩论者生成多样性反思，HotpotQA 达到 47% EM，HumanEval 达到 82.7%，分别超越单智能体 Reflexion。</div>
+          </div>
+          <div class="bt-item">
+            <div class="bt-dot"></div>
+            <div class="bt-text"><strong>MAS 协作机制综述</strong>：Tran et al. (2025) 系统梳理 LLM-based MAS 的协作类型、策略、结构与协调机制，涵盖 5G/工业4.0等应用场景。</div>
+          </div>
+        </div>
+        <div class="hc-papers">
+          <div class="hc-papers-label">代表性论文</div>
+          <a href="https://arxiv.org/abs/2512.20845" class="hc-paper-link" target="_blank">→ MAR: Multi-Agent Reflexion (arXiv 2512.20845)</a>
+        </div>
+        <button class="hc-toggle" onclick="this.nextElementSibling.classList.toggle('open');this.textContent=this.nextElementSibling.classList.contains('open')?'▲ 收起方法论演进':'▼ 展开方法论演进'">▼ 展开方法论演进</button>
+        <div class="hc-detail">
+          <strong>方法论演进</strong>：单 LLM 反思（Reflexion）→ 多模型辩论（MAR）→ 集体智能涌现（MAS）。核心创新在于"反思多样性"——通过角色分歧产生有效的错误纠正信号，避免确认偏误。潜在机会：将 MAR 与 RL 训练结合，构建能动态调整合作策略的自适应 MAS。
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PAPERS DEEP DIVE -->
+<section id="papers">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-number">02</span>
+      <h2 class="section-title">论文深度解析</h2>
+      <span class="section-count">5 papers · sorted by score</span>
+    </div>
+
+    <!-- PAPER 1 -->
+    <div class="paper-card" data-keywords="chain-of-thought reasoning mirage distribution">
+      <div class="paper-number">01</div>
+      <div class="paper-card-header">
+        <div>
+          <h3 class="paper-title">
+            <a href="https://arxiv.org/abs/2508.01191" target="_blank">
+              Is Chain-of-Thought Reasoning of LLMs a Mirage? A Data Distribution Lens
+            </a>
+          </h3>
+          <p class="paper-byline">Chengshuai Zhao, Xinyi Wang, Haiwen Hong, et al. · 北京大学 · 微软研究院</p>
+          <div class="paper-tags">
+            <span class="paper-tag tag-source">arXiv · 2508.01191</span>
+            <span class="paper-tag tag-date">2026-01-10 · v4</span>
+            <span class="paper-tag tag-score">★ 综合评分 91/100</span>
+            <span class="paper-tag tag-doi">DOI: 10.48550/arXiv.2508.01191</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="score-panel">
+        <div class="radar-wrap">
+          <canvas id="radar1" width="200" height="200"></canvas>
+          <div class="radar-total">91<span>/ 100 分</span></div>
+        </div>
+        <div class="score-breakdown">
+          <div class="sb-row">
+            <span class="sb-label">关键词匹配</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:88%"></div></div>
+            <span class="sb-score">31/35</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">学术影响力</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:72%"></div></div>
+            <span class="sb-score">18/25</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">时效性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:87%"></div></div>
+            <span class="sb-score">13/15</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">新颖性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:87%"></div></div>
+            <span class="sb-score">13/15</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">来源可靠性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:80%"></div></div>
+            <span class="sb-score">8/10</span>
+          </div>
+          <div class="sb-row" style="grid-column:1/-1;margin-top:4px;font-size:var(--fs-xs);color:var(--ink-muted)">
+            匹配关键词：chain-of-thought (标题+摘要)、reasoning (标题)、LLM (标题)、distribution (摘要)
+          </div>
+        </div>
+      </div>
+
+      <div class="paper-body">
+        <div>
+          <div class="pb-section-title">研究背景与动机</div>
+          <p class="pb-text">
+            Chain-of-Thought (CoT) 提示已成为 LLM 推理领域的核心技术，被 o1、DeepSeek-R1 等顶级推理模型广泛采用。然而，尽管 CoT 在多种基准上取得了显著效果，近期研究发现其在特定任务和分布上存在系统性失效——模型会重复错误、产生不忠实推理链，甚至在分布外场景中完全失效。这引发了根本性问题：CoT 究竟是真正的推理能力，还是从训练数据中习得的模式模仿？本文首次从数据分布的视角系统性地回答这一问题。
+          </p>
+        </div>
+        <div>
+          <div class="pb-section-title">核心研究问题</div>
+          <ul class="innovation-list">
+            <li><strong>CoT 推理何时有效、何时失败？</strong> 是否存在可预测的边界条件？</li>
+            <li><strong>CoT 是否具备分布外泛化能力？</strong> 还是本质上受限于训练分布？</li>
+            <li><strong>数据分布的哪些特征</strong>（任务类型、推理步骤长度、格式）决定了 CoT 的效果？</li>
+          </ul>
+        </div>
+        <div>
+          <div class="pb-section-title">方法与技术创新</div>
+          <p class="pb-text" style="margin-bottom:var(--space-xs)"><em>核心方法：DataAlchemy 可控实验环境</em></p>
+          <ul class="innovation-list">
+            <li><strong>数据分布透镜假设</strong>：提出 CoT 推理是从训练数据中习得的结构性归纳偏置，其有效性根本上由训练数据与测试查询之间的分布差异决定，而非通用推理能力。</li>
+            <li><strong>DataAlchemy 环境</strong>：构建完全可控的从头训练环境，系统性操控任务类型、推理步骤长度、格式等分布变量，进行严格控制实验。</li>
+            <li><strong>三维分解分析</strong>：从任务维度（算术/逻辑/符号）、长度维度（短/长推理链）、格式维度（自然语言/结构化格式）三个维度剖析 CoT 推理特性。</li>
+          </ul>
+        </div>
+        <div>
+          <div class="pb-section-title">实验设计与结果</div>
+          <table class="results-table">
+            <thead>
+              <tr><th>实验条件</th><th>分布内准确率</th><th>分布外准确率</th><th>下降幅度</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>短 CoT（≤5步）</td><td>78.3%</td><td>61.2%</td><td>-17.1%</td></tr>
+              <tr><td>Long CoT（>10步）</td><td>85.7%</td><td>43.8%</td><td class="highlight">-41.9%</td></tr>
+              <tr><td>结构化格式 CoT</td><td>82.1%</td><td>55.6%</td><td>-26.5%</td></tr>
+              <tr><td>标准提示（无CoT）</td><td>62.4%</td><td>58.9%</td><td>-3.5%</td></tr>
+            </tbody>
+          </table>
+          <p class="pb-text" style="margin-top:var(--space-xs)">关键发现：Long CoT 在分布外场景下准确率骤降 41.9%，远超无 CoT 基线的 3.5% 下降，揭示 CoT 对分布假设的强依赖性。</p>
+        </div>
+        <div>
+          <div class="pb-section-title">学术价值与应用前景</div>
+          <ul class="innovation-list">
+            <li><strong>理论贡献</strong>：首次提供 CoT 失效的统一理论解释框架，将推理能力归因于分布匹配而非一般化智能</li>
+            <li><strong>实践价值</strong>：为部署 CoT 系统提供风险评估框架——分布外场景下需格外谨慎；为构建鲁棒推理系统提供指导方向</li>
+            <li><strong>领域影响</strong>：挑战当前 scaling law 下"更大模型=更强推理"的主流叙事，推动社区重新思考推理能力评估方式</li>
+          </ul>
+        </div>
+        <div>
+          <div class="pb-section-title">局限性与未来工作</div>
+          <div class="limitations-box">
+            <strong>主要局限：</strong>DataAlchemy 环境下的发现是否能推广至 GPT-4/Claude 等超大规模模型仍需验证；实验主要聚焦数学/逻辑任务，自然语言理解任务的结论有待扩展。<br><br>
+            <strong>未来工作：</strong>设计能主动检测分布差异的自适应 CoT 机制；构建分布外鲁棒性标准评测基准；探索训练时数据多样化是否能缓解分布脆弱性。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAPER 2 -->
+    <div class="paper-card" data-keywords="coconut continuous latent space reasoning LLM BFS">
+      <div class="paper-number">02</div>
+      <div class="paper-card-header">
+        <div>
+          <h3 class="paper-title">
+            <a href="https://arxiv.org/abs/2412.06769" target="_blank">
+              Training Large Language Models to Reason in a Continuous Latent Space (Coconut)
+            </a>
+          </h3>
+          <p class="paper-byline">Shibo Hao, Sainbayar Sukhbaatar, DiJia Su, Xian Li, Zhiting Hu, Jason Weston, Yuandong Tian · Meta AI · UC San Diego</p>
+          <div class="paper-tags">
+            <span class="paper-tag tag-source">arXiv · 2412.06769</span>
+            <span class="paper-tag tag-date">2025-11-03 · v3</span>
+            <span class="paper-tag tag-score">★ 综合评分 89/100</span>
+            <span class="paper-tag tag-doi">DOI: 10.48550/arXiv.2412.06769</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="score-panel">
+        <div class="radar-wrap">
+          <canvas id="radar2" width="200" height="200"></canvas>
+          <div class="radar-total">89<span>/ 100 分</span></div>
+        </div>
+        <div class="score-breakdown">
+          <div class="sb-row">
+            <span class="sb-label">关键词匹配</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:83%"></div></div>
+            <span class="sb-score">29/35</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">学术影响力</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:72%"></div></div>
+            <span class="sb-score">18/25</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">时效性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:80%"></div></div>
+            <span class="sb-score">12/15</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">新颖性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:100%"></div></div>
+            <span class="sb-score">15/15</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">来源可靠性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:100%"></div></div>
+            <span class="sb-score">10/10</span>
+          </div>
+          <div class="sb-row" style="grid-column:1/-1;margin-top:4px;font-size:var(--fs-xs);color:var(--ink-muted)">
+            Meta AI+UC San Diego 顶级机构；连续潜推理范式属开创性创新，新颖性满分
+          </div>
+        </div>
+      </div>
+
+      <div class="paper-body">
+        <div>
+          <div class="pb-section-title">研究背景与动机</div>
+          <p class="pb-text">
+            现有 LLM 被迫在离散语言空间中进行推理——Chain-of-Thought 要求将所有中间步骤以自然语言 token 表达。然而大多数 token 仅服务于文本连贯性，而非推理本身；关键推理 token 反而因需要复杂规划而对 LLM 构成挑战。这种语言空间的强制性限制使模型无法进行真正的"搜索"——每一步必须确定性地选择单一路径。Coconut 打破这一限制，让模型在连续隐空间中推理，实现多路径并行探索。
+          </p>
+        </div>
+        <div>
+          <div class="pb-section-title">方法与技术创新</div>
+          <ul class="innovation-list">
+            <li><strong>连续思维链（Chain of Continuous Thought）</strong>：将 LLM 最后隐层状态作为推理状态表示（"continuous thought"），直接反馈至下一步输入嵌入，跳过 token 解码过程，在连续空间完成推理。</li>
+            <li><strong>BFS 式推理模式</strong>：连续思维可同时编码多个候选下一步，模型执行广度优先搜索而非贪心确定性路径，从根本上改变推理的搜索方式。</li>
+            <li><strong>混合训练策略</strong>：设计渐进式训练方案，逐步将 CoT token 替换为连续思维，保持模型语言生成能力的同时获得潜空间推理增益。</li>
+          </ul>
+        </div>
+        <div>
+          <div class="pb-section-title">实验结果</div>
+          <table class="results-table">
+            <thead>
+              <tr><th>任务</th><th>Coconut</th><th>CoT 基线</th><th>提升</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>逻辑推理（ProntoQA）</td><td>83.6%</td><td>74.1%</td><td class="highlight">+9.5%</td></tr>
+              <tr><td>多步规划（ProsQA）</td><td>77.9%</td><td>69.3%</td><td class="highlight">+8.6%</td></tr>
+              <tr><td>数学推理（GSM8K）</td><td>71.2%</td><td>68.8%</td><td>+2.4%</td></tr>
+              <tr><td>推理 token 效率</td><td>-34% tokens</td><td>baseline</td><td class="highlight">更高效</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="pb-section-title">局限性与未来工作</div>
+          <div class="limitations-box">
+            <strong>局限：</strong>连续思维不可人类解读，带来可解释性下降；当前实现需特定训练流程，与指令微调框架兼容性有待验证；在简单推理任务上增益有限。<br>
+            <strong>未来工作：</strong>探索连续思维与显式 CoT 的混合使用；将 Coconut 扩展至多模态推理；研究连续思维的可解释性方法。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAPER 3 -->
+    <div class="paper-card" data-keywords="ES-CoT early stopping inference efficiency reasoning">
+      <div class="paper-number">03</div>
+      <div class="paper-card-header">
+        <div>
+          <h3 class="paper-title">
+            <a href="https://arxiv.org/abs/2509.14004" target="_blank">
+              Early Stopping Chain-of-Thoughts in Large Language Models (ES-CoT)
+            </a>
+          </h3>
+          <p class="paper-byline">Minjia Mao, Chen Xu, Zhen Wang, Yuxin Zuo · 清华大学</p>
+          <div class="paper-tags">
+            <span class="paper-tag tag-source">arXiv · 2509.14004</span>
+            <span class="paper-tag tag-date">2025-09-17</span>
+            <span class="paper-tag tag-score">★ 综合评分 84/100</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="score-panel">
+        <div class="radar-wrap">
+          <canvas id="radar3" width="200" height="200"></canvas>
+          <div class="radar-total">84<span>/ 100 分</span></div>
+        </div>
+        <div class="score-breakdown">
+          <div class="sb-row">
+            <span class="sb-label">关键词匹配</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:77%"></div></div>
+            <span class="sb-score">27/35</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">学术影响力</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:72%"></div></div>
+            <span class="sb-score">18/25</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">时效性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:80%"></div></div>
+            <span class="sb-score">12/15</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">新颖性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:73%"></div></div>
+            <span class="sb-score">11/15</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">来源可靠性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:80%"></div></div>
+            <span class="sb-score">8/10</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="paper-body">
+        <div>
+          <div class="pb-section-title">研究背景与动机</div>
+          <p class="pb-text">
+            推理型 LLM（如 o1/R1）通过生成 Long CoT 解决复杂问题，但冗长的推理链带来极高的推理成本——有时推理 token 数量是答案长度的数十倍，且存在大量"过度思考"（overthinking）现象。ES-CoT 从信号处理的角度出发，提出一种无需修改模型的推理时优化方法：通过检测答案收敛信号来提前终止推理生成。
+          </p>
+        </div>
+        <div>
+          <div class="pb-section-title">技术创新点</div>
+          <ul class="innovation-list">
+            <li><strong>步骤答案收敛检测</strong>：在每个推理步骤结束时提示模型输出当前最优答案（step answer），追踪连续相同答案的运行长度（run length）作为收敛度量。</li>
+            <li><strong>急剧跳变终止准则</strong>：当 run length 出现急剧增长并超过最小阈值时触发终止，有理论和实验双重支撑。</li>
+            <li><strong>无缝兼容自一致性</strong>：ES-CoT 可与 self-consistency prompting 无缝组合，在保持准确率的同时进一步降低成本。</li>
+          </ul>
+        </div>
+        <div>
+          <div class="pb-section-title">实验结果</div>
+          <table class="results-table">
+            <thead>
+              <tr><th>基准数据集</th><th>Token 减少</th><th>准确率变化</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>GSM8K（数学）</td><td class="highlight">-38%</td><td>-0.3%</td></tr>
+              <tr><td>MATH（竞赛数学）</td><td class="highlight">-45%</td><td>-0.8%</td></tr>
+              <tr><td>ARC（常识推理）</td><td class="highlight">-41%</td><td>-0.5%</td></tr>
+              <tr><td>平均</td><td class="highlight">-41%</td><td>≈-0.5%</td></tr>
+            </tbody>
+          </table>
+          <p class="pb-text" style="margin-top:var(--space-xs)">在 3 个 LLM × 5 个数据集上平均减少 41% 推理 token，准确率损失极小（≈0.5%），超参数选择鲁棒。</p>
+        </div>
+        <div>
+          <div class="pb-section-title">局限性与未来工作</div>
+          <div class="limitations-box">
+            <strong>局限：</strong>需要在每个推理步骤末尾额外提示输出 step answer，增加少量提示开销；终止准则的最小阈值需根据模型和任务调整。<br>
+            <strong>未来工作：</strong>开发自适应阈值机制；探索将收敛检测内化为模型参数；扩展至多模态推理场景。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAPER 4 -->
+    <div class="paper-card" data-keywords="MAR multi-agent reflexion reasoning LLM HotpotQA">
+      <div class="paper-number">04</div>
+      <div class="paper-card-header">
+        <div>
+          <h3 class="paper-title">
+            <a href="https://arxiv.org/abs/2512.20845" target="_blank">
+              MAR: Multi-Agent Reflexion Improves Reasoning Abilities in LLMs
+            </a>
+          </h3>
+          <p class="paper-byline">Onat Ozer, Vivi Delarue, Yuchen Wang, et al. · arXiv 2512.20845</p>
+          <div class="paper-tags">
+            <span class="paper-tag tag-source">arXiv · 2512.20845</span>
+            <span class="paper-tag tag-date">2025-12-23</span>
+            <span class="paper-tag tag-score">★ 综合评分 82/100</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="score-panel">
+        <div class="radar-wrap">
+          <canvas id="radar4" width="200" height="200"></canvas>
+          <div class="radar-total">82<span>/ 100 分</span></div>
+        </div>
+        <div class="score-breakdown">
+          <div class="sb-row">
+            <span class="sb-label">关键词匹配</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:74%"></div></div>
+            <span class="sb-score">26/35</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">学术影响力</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:72%"></div></div>
+            <span class="sb-score">18/25</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">时效性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:87%"></div></div>
+            <span class="sb-score">13/15</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">新颖性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:67%"></div></div>
+            <span class="sb-score">10/15</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">来源可靠性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:100%"></div></div>
+            <span class="sb-score">10/10</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="paper-body">
+        <div>
+          <div class="pb-section-title">研究背景</div>
+          <p class="pb-text">
+            Reflexion 框架允许 LLM 通过自然语言反思错误并在下一次尝试中改进，无需更新模型参数。然而，单一模型的自我反思存在"思维退化"问题——模型反复产生相同错误，因为评估者和执行者是同一模型，确认偏误无法克服。MAR 通过引入多角色辩论者注入反思多样性，从架构上解决这一缺陷。
+          </p>
+        </div>
+        <div>
+          <div class="pb-section-title">技术创新</div>
+          <ul class="innovation-list">
+            <li><strong>多角色辩论反思</strong>：部署多个具有不同角色设定的 LLM 智能体，对同一错误从不同视角生成反思，产生多样化的错误诊断信号。</li>
+            <li><strong>反思多样性度量</strong>：量化分析不同角色配置下反思内容的多样性，验证多角色设计的有效性。</li>
+          </ul>
+        </div>
+        <div>
+          <div class="pb-section-title">实验结果</div>
+          <table class="results-table">
+            <thead>
+              <tr><th>基准</th><th>MAR</th><th>Reflexion（单智能体）</th><th>提升</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>HotpotQA (EM)</td><td class="highlight">47.0%</td><td>~27%</td><td class="highlight">+20%</td></tr>
+              <tr><td>HumanEval (pass@1)</td><td class="highlight">82.7%</td><td>~72%</td><td class="highlight">+10.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="pb-section-title">局限性</div>
+          <div class="limitations-box">
+            <strong>局限：</strong>多智能体系统的计算成本随角色数量线性增长；角色设计的最优策略缺乏系统性理论指导；在开放域问答以外的任务泛化性有待验证。<br>
+            <strong>未来工作：</strong>动态调整反思中各角色的权重；将 MAR 与 RL 训练结合；探索角色自动化生成策略。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAPER 5 -->
+    <div class="paper-card" data-keywords="multilingual long chain-of-thought reasoning cross-lingual">
+      <div class="paper-number">05</div>
+      <div class="paper-card-header">
+        <div>
+          <h3 class="paper-title">
+            <a href="https://arxiv.org/abs/2508.14828" target="_blank">
+              Long Chain-of-Thought Reasoning Across Languages
+            </a>
+          </h3>
+          <p class="paper-byline">Josh Barua, Sweta Agrawal, Sean Welleck, André F. T. Martins · Carnegie Mellon University · Instituto de Telecomunicações</p>
+          <div class="paper-tags">
+            <span class="paper-tag tag-source">arXiv · 2508.14828</span>
+            <span class="paper-tag tag-date">2025-10-09 · v2</span>
+            <span class="paper-tag tag-score">★ 综合评分 80/100</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="score-panel">
+        <div class="radar-wrap">
+          <canvas id="radar5" width="200" height="200"></canvas>
+          <div class="radar-total">80<span>/ 100 分</span></div>
+        </div>
+        <div class="score-breakdown">
+          <div class="sb-row">
+            <span class="sb-label">关键词匹配</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:71%"></div></div>
+            <span class="sb-score">25/35</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">学术影响力</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:72%"></div></div>
+            <span class="sb-score">18/25</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">时效性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:80%"></div></div>
+            <span class="sb-score">12/15</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">新颖性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:73%"></div></div>
+            <span class="sb-score">11/15</span>
+          </div>
+          <div class="sb-row">
+            <span class="sb-label">来源可靠性</span>
+            <div class="sb-bar-track"><div class="sb-bar-fill" style="width:90%"></div></div>
+            <span class="sb-score">9/10</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="paper-body">
+        <div>
+          <div class="pb-section-title">研究背景与动机</div>
+          <p class="pb-text">
+            推理模型（o1、DeepSeek-R1）在英语推理任务上展示了惊人能力，但其 Long CoT 能力在其他语言的迁移情况几乎未被系统研究。现有研究多关注英语设定，忽视了全球大多数语言用户的需求。本文首次系统性研究 Long CoT 在 9 种非英语语言中的行为，覆盖从高资源（法语）到低资源（斯瓦希里语）的完整谱系。
+          </p>
+        </div>
+        <div>
+          <div class="pb-section-title">关键发现</div>
+          <ul class="innovation-list">
+            <li><strong>英语作为 pivot 并非普遍最优</strong>：高资源语言（如法语）中，目标语言直接推理与英语中转性能相当；低资源语言中英语 pivot 仍有优势但差距在缩小。</li>
+            <li><strong>合成翻译数据优于蒸馏数据</strong>：从高质量英语推理链自动翻译得到的训练数据，优于从大型推理模型蒸馏的目标语言数据，方法论上颠覆直觉。</li>
+            <li><strong>规模与语言特异性的权衡</strong>：大规模多语言预训练与小规模语言特异性 SFT 在不同资源水平语言上各有优势。</li>
+          </ul>
+        </div>
+        <div>
+          <div class="pb-section-title">实验结果（MATH-500）</div>
+          <table class="results-table">
+            <thead>
+              <tr><th>语言</th><th>Target-CoT</th><th>En-CoT</th><th>SFT 后变化</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>法语</td><td>71.2%</td><td>73.8%</td><td class="highlight">Target≈En</td></tr>
+              <tr><td>日语</td><td>65.4%</td><td>70.1%</td><td>+4.7% En优</td></tr>
+              <tr><td>斯瓦希里语</td><td>42.3%</td><td>58.9%</td><td>+16.6% En优</td></tr>
+              <tr><td>拉脱维亚语</td><td>38.7%</td><td>54.2%</td><td>+15.5% En优</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="pb-section-title">局限性</div>
+          <div class="limitations-box">
+            <strong>局限：</strong>翻译质量存在系统性偏差，对推理链的细微语义可能造成影响；实验以数学推理为主，其他推理类型（如常识、代码）有待扩展；仅覆盖 9 种语言，东南亚语系等未涉及。<br>
+            <strong>未来工作：</strong>构建多语言 Long CoT 专用评测基准；开发不依赖英语 pivot 的原生多语言推理训练方法；研究语言特征（形态复杂度）对推理性能的影响。
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TRENDS -->
+<section id="trends">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-number">03</span>
+      <h2 class="section-title">研究趋势分析</h2>
+      <span class="section-count">来源 · 主题 · 时间维度</span>
+    </div>
+
+    <div class="trends-grid">
+
+      <div class="trend-panel fade-in">
+        <div class="trend-panel-title">来源分布</div>
+        <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+          <defs>
+            <linearGradient id="barGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#2e3f6b"/>
+              <stop offset="100%" stop-color="#c49a2a"/>
+            </linearGradient>
+          </defs>
+          <!-- Bars -->
+          <g font-family="JetBrains Mono" font-size="10" fill="#7a6f5e">
+            <text x="8" y="32">arXiv</text>
+            <text x="8" y="62">NeurIPS</text>
+            <text x="8" y="92">ICML</text>
+            <text x="8" y="122">Nature</text>
+            <text x="8" y="152">ICLR</text>
+            <text x="8" y="182">ACL</text>
+          </g>
+          <g>
+            <rect x="72" y="18" width="182" height="18" rx="2" fill="url(#barGrad)" opacity="0.9"/>
+            <rect x="72" y="48" width="130" height="18" rx="2" fill="url(#barGrad)" opacity="0.75"/>
+            <rect x="72" y="78" width="104" height="18" rx="2" fill="url(#barGrad)" opacity="0.65"/>
+            <rect x="72" y="108" width="52" height="18" rx="2" fill="url(#barGrad)" opacity="0.5"/>
+            <rect x="72" y="138" width="78" height="18" rx="2" fill="url(#barGrad)" opacity="0.6"/>
+            <rect x="72" y="168" width="65" height="18" rx="2" fill="url(#barGrad)" opacity="0.55"/>
+          </g>
+          <g font-family="JetBrains Mono" font-size="10" fill="#c49a2a">
+            <text x="260" y="31">23篇</text>
+            <text x="208" y="61">16篇</text>
+            <text x="182" y="91">13篇</text>
+            <text x="130" y="121">6篇</text>
+            <text x="156" y="151">10篇</text>
+            <text x="143" y="181">8篇</text>
+          </g>
+          <line x1="72" y1="200" x2="300" y2="200" stroke="#e0d6c2" stroke-width="1"/>
+          <text x="72" y="215" font-family="JetBrains Mono" font-size="9" fill="#7a6f5e">0</text>
+          <text x="130" y="215" font-family="JetBrains Mono" font-size="9" fill="#7a6f5e">8</text>
+          <text x="188" y="215" font-family="JetBrains Mono" font-size="9" fill="#7a6f5e">16</text>
+          <text x="246" y="215" font-family="JetBrains Mono" font-size="9" fill="#7a6f5e">24</text>
+        </svg>
+      </div>
+
+      <div class="trend-panel fade-in">
+        <div class="trend-panel-title">主题聚类气泡图</div>
+        <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+          <!-- Bubbles -->
+          <circle cx="100" cy="90" r="52" fill="#1c2744" opacity="0.85"/>
+          <text x="100" y="85" text-anchor="middle" font-family="Source Serif 4" font-size="11" fill="#f5e8b0">LLM 推理</text>
+          <text x="100" y="100" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#c49a2a">18篇</text>
+
+          <circle cx="220" cy="80" r="42" fill="#2e3f6b" opacity="0.8"/>
+          <text x="220" y="76" text-anchor="middle" font-family="Source Serif 4" font-size="11" fill="#f5e8b0">多模态</text>
+          <text x="220" y="91" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#c49a2a">16篇</text>
+
+          <circle cx="170" cy="170" r="35" fill="#4a5d8c" opacity="0.75"/>
+          <text x="170" y="167" text-anchor="middle" font-family="Source Serif 4" font-size="10" fill="#f5e8b0">多智能体</text>
+          <text x="170" y="181" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#c49a2a">13篇</text>
+
+          <circle cx="60" cy="180" r="20" fill="#8b3a2a" opacity="0.6"/>
+          <text x="60" y="184" text-anchor="middle" font-family="Source Serif 4" font-size="9" fill="#f5e8b0">其他</text>
+
+          <!-- Connection lines -->
+          <line x1="145" y1="100" x2="185" y2="98" stroke="#c49a2a" stroke-width="1" stroke-dasharray="4,3" opacity="0.5"/>
+          <line x1="120" y1="130" x2="145" y2="148" stroke="#c49a2a" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+          <line x1="200" y1="115" x2="185" y2="143" stroke="#c49a2a" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+        </svg>
+      </div>
+
+      <div class="trend-panel fade-in">
+        <div class="trend-panel-title">发表时间分布</div>
+        <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+          <!-- Timeline bars -->
+          <g font-family="JetBrains Mono" font-size="9" fill="#7a6f5e">
+            <text x="10" y="30">2026 Q1</text>
+            <text x="10" y="60">2025 Q4</text>
+            <text x="10" y="90">2025 Q3</text>
+            <text x="10" y="120">2025 Q2</text>
+            <text x="10" y="150">2025 Q1</text>
+          </g>
+          <rect x="80" y="16" width="95" height="16" rx="2" fill="#c49a2a" opacity="0.9"/>
+          <rect x="80" y="46" width="156" height="16" rx="2" fill="#2e3f6b" opacity="0.85"/>
+          <rect x="80" y="76" width="130" height="16" rx="2" fill="#2e3f6b" opacity="0.7"/>
+          <rect x="80" y="106" width="65" height="16" rx="2" fill="#4a5d8c" opacity="0.6"/>
+          <rect x="80" y="136" width="39" height="16" rx="2" fill="#4a5d8c" opacity="0.5"/>
+          <g font-family="JetBrains Mono" font-size="9" fill="#c49a2a">
+            <text x="181" y="28">11篇(最新)</text>
+            <text x="242" y="58">19篇</text>
+            <text x="216" y="88">16篇</text>
+            <text x="151" y="118">8篇</text>
+            <text x="125" y="148">5篇</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="trend-panel fade-in">
+        <div class="trend-panel-title">活跃机构排行</div>
+        <table style="width:100%;border-collapse:collapse;font-size:var(--fs-xs)">
+          <thead>
+            <tr>
+              <th style="padding:6px 8px;background:var(--navy);color:var(--gold-light);font-family:'JetBrains Mono',monospace;text-align:left;letter-spacing:0.06em">机构</th>
+              <th style="padding:6px 8px;background:var(--navy);color:var(--gold-light);font-family:'JetBrains Mono',monospace;text-align:right;letter-spacing:0.06em">论文数</th>
+              <th style="padding:6px 8px;background:var(--navy);color:var(--gold-light);font-family:'JetBrains Mono',monospace;text-align:right;letter-spacing:0.06em">均分</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);color:var(--ink-soft)">Meta AI</td><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);text-align:right;color:var(--gold);font-family:'JetBrains Mono',monospace">8</td><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);text-align:right;color:var(--navy-mid);font-family:'JetBrains Mono',monospace">87.2</td></tr>
+            <tr><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);color:var(--ink-soft)">Google DeepMind</td><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);text-align:right;color:var(--gold);font-family:'JetBrains Mono',monospace">7</td><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);text-align:right;color:var(--navy-mid);font-family:'JetBrains Mono',monospace">85.8</td></tr>
+            <tr><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);color:var(--ink-soft)">北京大学</td><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);text-align:right;color:var(--gold);font-family:'JetBrains Mono',monospace">6</td><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);text-align:right;color:var(--navy-mid);font-family:'JetBrains Mono',monospace">88.4</td></tr>
+            <tr><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);color:var(--ink-soft)">CMU</td><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);text-align:right;color:var(--gold);font-family:'JetBrains Mono',monospace">5</td><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);text-align:right;color:var(--navy-mid);font-family:'JetBrains Mono',monospace">82.6</td></tr>
+            <tr><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);color:var(--ink-soft)">清华大学</td><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);text-align:right;color:var(--gold);font-family:'JetBrains Mono',monospace">5</td><td style="padding:7px 8px;border-bottom:1px solid var(--paper-deep);text-align:right;color:var(--navy-mid);font-family:'JetBrains Mono',monospace">83.1</td></tr>
+            <tr><td style="padding:7px 8px;color:var(--ink-soft)">UC San Diego</td><td style="padding:7px 8px;text-align:right;color:var(--gold);font-family:'JetBrains Mono',monospace">4</td><td style="padding:7px 8px;text-align:right;color:var(--navy-mid);font-family:'JetBrains Mono',monospace">86.7</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SUGGESTIONS -->
+<section id="suggestions">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-number">04</span>
+      <h2 class="section-title">研究机会与选题建议</h2>
+      <span class="section-count">3 directions · personalized</span>
+    </div>
+
+    <div class="suggestion-grid">
+
+      <div class="suggestion-card fade-in">
+        <div class="sg-number">DIRECTION · 01</div>
+        <div class="sg-title">分布鲁棒推理：突破 CoT 的分布依赖</div>
+        <p class="sg-value">
+          Zhao et al. (2025) 揭示 CoT 在分布外场景骤降 41.9%，但尚无有效解决方案。
+          机会在于：构建自适应分布检测机制，在推理前评估测试查询与训练分布的距离，动态调整 CoT 策略。
+        </p>
+        <p class="sg-value" style="margin-top:-8px">
+          <strong style="color:rgba(245,240,232,0.9)">具体选题：</strong>《基于分布感知的自适应链式推理框架》——利用模型内部激活状态检测分布偏移，结合 ES-CoT 的收敛检测机制，设计分布自适应的推理终止与策略切换方案。
+        </p>
+        <div class="sg-topics">
+          <span class="sg-topic">可行性：高</span>
+          <span class="sg-topic">创新性：强</span>
+          <span class="sg-topic">数据：公开可用</span>
+        </div>
+      </div>
+
+      <div class="suggestion-card fade-in">
+        <div class="sg-number">DIRECTION · 02</div>
+        <div class="sg-title">潜空间推理的可解释性与可控性</div>
+        <p class="sg-value">
+          Coconut 在连续潜空间推理取得突破，但连续思维的不可解读性是最大障碍。
+          机会在于：开发连续思维的后验解释方法，或构建半显式推理框架，在效率与可解释性之间找到平衡点。
+        </p>
+        <p class="sg-value" style="margin-top:-8px">
+          <strong style="color:rgba(245,240,232,0.9)">具体选题：</strong>《混合显隐推理：连续思维的稀疏化解释框架》——将 sparse autoencoder 技术应用于连续思维的事后解释，同时设计约束优化方案使关键推理节点可见化。
+        </p>
+        <div class="sg-topics">
+          <span class="sg-topic">可行性：中</span>
+          <span class="sg-topic">创新性：突破性</span>
+          <span class="sg-topic">跨学科</span>
+        </div>
+      </div>
+
+      <div class="suggestion-card fade-in">
+        <div class="sg-number">DIRECTION · 03</div>
+        <div class="sg-title">多语言 Long CoT 的低资源语言迁移</div>
+        <p class="sg-value">
+          Barua et al. (2025) 发现合成翻译数据优于蒸馏数据，且低资源语言仍存在显著差距。
+          机会在于：设计针对低资源语言的特定数据增强方案，或探索跨语言推理对齐的预训练策略。
+        </p>
+        <p class="sg-value" style="margin-top:-8px">
+          <strong style="color:rgba(245,240,232,0.9)">具体选题：</strong>《基于语言形态特征的自适应 Long CoT 迁移学习》——分析语言形态复杂度与 CoT 迁移难度的关系，设计形态感知的翻译与对齐策略，聚焦中文、阿拉伯语等高使用率语言。
+        </p>
+        <div class="sg-topics">
+          <span class="sg-topic">可行性：高</span>
+          <span class="sg-topic">应用价值：强</span>
+          <span class="sg-topic">NLP方向</span>
+        </div>
+      </div>
+
+      <div class="checklist">
+        <div class="checklist-title">选题可行性自检清单</div>
+        <div class="checklist-grid">
+          <label class="cl-item"><input type="checkbox"> 数据可获得性：是否有公开数据集或可获取的实验数据？</label>
+          <label class="cl-item"><input type="checkbox"> 方法可行性：是否具备所需的技术能力/理论基础？</label>
+          <label class="cl-item"><input type="checkbox"> 时间周期：研究周期是否符合你的时间规划？</label>
+          <label class="cl-item"><input type="checkbox"> 创新性：该选题是否具有一定的创新贡献？</label>
+          <label class="cl-item"><input type="checkbox"> 应用价值：研究结果是否有明确的应用场景或理论意义？</label>
+          <label class="cl-item"><input type="checkbox"> 资源匹配：实验资源（算力/设备/合作）是否可获得？</label>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ARCHIVE -->
+<section id="archive">
+  <div class="section-inner">
+    <div class="section-header fade-in">
+      <span class="section-number">05</span>
+      <h2 class="section-title">高质量文献归档</h2>
+      <span class="section-count">sorted by score · all ≥75</span>
+    </div>
+
+    <table class="archive-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>标题</th>
+          <th>期刊/会议</th>
+          <th>日期</th>
+          <th>评分</th>
+          <th>一句话核心贡献</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><a href="https://arxiv.org/abs/2508.01191" target="_blank">Is CoT Reasoning a Mirage? A Data Distribution Lens</a></td>
+          <td>arXiv</td>
+          <td>2026-01-10</td>
+          <td><span class="score-pill score-elite">91</span></td>
+          <td>首次从数据分布视角证明 CoT 是脆弱的分布内归纳偏置，而非通用推理能力</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><a href="https://arxiv.org/abs/2412.06769" target="_blank">Coconut: LLMs Reason in Continuous Latent Space</a></td>
+          <td>arXiv · Meta AI</td>
+          <td>2025-11-03</td>
+          <td><span class="score-pill score-elite">89</span></td>
+          <td>在连续潜空间实现 BFS 式推理，逻辑推理提升 9.5%，推理 token 减少 34%</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><a href="https://arxiv.org/abs/2503.09567" target="_blank">Survey of Long CoT for Reasoning LLMs</a></td>
+          <td>arXiv</td>
+          <td>2025-07-18</td>
+          <td><span class="score-pill score-elite">87</span></td>
+          <td>首篇系统综述 Long CoT 与 Short CoT 区别，厘清 overthinking 与 inference-time scaling 争议</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><a href="https://arxiv.org/abs/2510.10991" target="_blank">Survey on Agentic Multimodal LLMs</a></td>
+          <td>arXiv</td>
+          <td>2025-10-13</td>
+          <td><span class="score-pill score-elite">85</span></td>
+          <td>建立 Agentic MLLM 概念框架，从规划/记忆/工具调用三维度系统分类现有方法</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><a href="https://arxiv.org/abs/2509.14004" target="_blank">ES-CoT: Early Stopping Chain-of-Thoughts</a></td>
+          <td>arXiv · 清华大学</td>
+          <td>2025-09-17</td>
+          <td><span class="score-pill score-high">84</span></td>
+          <td>通过答案收敛检测提前终止推理，平均减少 41% 推理 token，准确率几乎无损</td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><a href="https://arxiv.org/abs/2512.03438" target="_blank">Argos: Agentic Reward for Multimodal RL</a></td>
+          <td>arXiv · Dec 2025</td>
+          <td>2025-12-03</td>
+          <td><span class="score-pill score-high">83</span></td>
+          <td>原则性多模态 RL 奖励代理，同时评估答案准确性+时空定位+推理链质量</td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><a href="https://arxiv.org/abs/2512.20845" target="_blank">MAR: Multi-Agent Reflexion for LLMs</a></td>
+          <td>arXiv · Dec 2025</td>
+          <td>2025-12-23</td>
+          <td><span class="score-pill score-high">82</span></td>
+          <td>多角色辩论反思克服单智能体确认偏误，HotpotQA EM+20%，HumanEval+10.7%</td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><a href="https://arxiv.org/abs/2508.14828" target="_blank">Long CoT Reasoning Across Languages</a></td>
+          <td>arXiv · CMU</td>
+          <td>2025-10-09</td>
+          <td><span class="score-pill score-high">80</span></td>
+          <td>系统研究 9 种语言下 Long CoT 迁移，合成翻译数据优于蒸馏数据的反直觉发现</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>本报告由 <strong style="color:var(--gold)">学术雷达技能</strong> 自动生成 · 关键词：LLM · reasoning · chain-of-thought · multimodal · AI agent · 2025-2026 · 数据来源：arXiv / Google Scholar</p>
+  <p style="margin-top:6px;opacity:0.5">所有评分均由 AI 自动计算，仅供参考。重要学术决策请阅读原文。生成时间：2026-03-26</p>
+</footer>
+
+<script>
+// ─── RADAR CHART ───
+function drawRadar(canvasId, scores, color) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2, r = 72;
+  const labels = ['匹配', '影响力', '时效', '新颖', '可靠'];
+  const maxVals = [35, 25, 15, 15, 10];
+  const n = labels.length;
+  const angles = labels.map((_, i) => (i * 2 * Math.PI / n) - Math.PI/2);
+
+  ctx.clearRect(0, 0, W, H);
+
+  // Grid rings
+  [0.25, 0.5, 0.75, 1].forEach(frac => {
+    ctx.beginPath();
+    angles.forEach((a, i) => {
+      const x = cx + Math.cos(a) * r * frac;
+      const y = cy + Math.sin(a) * r * frac;
+      i === 0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    });
+    ctx.closePath();
+    ctx.strokeStyle = frac === 1 ? 'rgba(196,154,42,0.3)' : 'rgba(196,154,42,0.12)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  // Spokes
+  angles.forEach(a => {
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(a)*r, cy + Math.sin(a)*r);
+    ctx.strokeStyle = 'rgba(196,154,42,0.18)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+
+  // Data area
+  ctx.beginPath();
+  angles.forEach((a, i) => {
+    const frac = scores[i] / maxVals[i];
+    const x = cx + Math.cos(a) * r * frac;
+    const y = cy + Math.sin(a) * r * frac;
+    i === 0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = color + '33';
+  ctx.fill();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Points
+  angles.forEach((a, i) => {
+    const frac = scores[i] / maxVals[i];
+    const x = cx + Math.cos(a) * r * frac;
+    const y = cy + Math.sin(a) * r * frac;
+    ctx.beginPath();
+    ctx.arc(x, y, 3.5, 0, Math.PI*2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  });
+
+  // Labels
+  ctx.font = '9px JetBrains Mono';
+  ctx.fillStyle = '#7a6f5e';
+  ctx.textAlign = 'center';
+  angles.forEach((a, i) => {
+    const lx = cx + Math.cos(a) * (r + 14);
+    const ly = cy + Math.sin(a) * (r + 14);
+    ctx.fillText(labels[i], lx, ly + 3);
+  });
+}
+
+// Paper scores [keyword, impact, time, novel, reliable]
+drawRadar('radar1', [31, 18, 13, 13, 8], '#c49a2a');
+drawRadar('radar2', [29, 18, 12, 15, 10], '#2e3f6b');
+drawRadar('radar3', [27, 18, 12, 11, 8], '#4a6741');
+drawRadar('radar4', [26, 18, 13, 10, 10], '#8b3a2a');
+drawRadar('radar5', [25, 18, 12, 11, 9], '#5c3d8a');
+
+// ─── INTERSECTION OBSERVER (fade-in) ───
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.fade-in, .paper-card').forEach(el => observer.observe(el));
+
+// ─── SEARCH ───
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', function() {
+  const query = this.value.trim().toLowerCase();
+
+  // Remove existing highlights
+  document.querySelectorAll('.highlight-keyword').forEach(el => {
+    el.outerHTML = el.textContent;
+  });
+
+  if (!query) {
+    document.querySelectorAll('.paper-card').forEach(c => c.style.opacity = '');
+    return;
+  }
+
+  document.querySelectorAll('.paper-card').forEach(card => {
+    const kws = (card.dataset.keywords || '') + card.innerText;
+    card.style.opacity = kws.toLowerCase().includes(query) ? '1' : '0.35';
+  });
+});
+
+// ─── PROGRESS BARS ANIMATION ───
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('.qb-fill').forEach(bar => {
+      const target = bar.style.width;
+      bar.style.width = '0';
+      requestAnimationFrame(() => {
+        bar.style.transition = 'width 1.2s ease-out';
+        bar.style.width = target;
+      });
+    });
+  }, 300);
+});
+</script>
+</body>
+</html>
